@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Jasuke</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .item {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            flex: 1 1 calc(50% - 10px);
+            min-width: 200px;
+        }
+        .item button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        .item button:hover {
+            background-color: #218838;
+        }
+        .cart {
+            margin-bottom: 20px;
+        }
+        .cart h2 {
+            margin-bottom: 10px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-item button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .cart-item button:hover {
+            background-color: #c82333;
+        }
+        .total {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .payment {
+            margin-top: 15px;
+        }
+        .payment label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .payment input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .change {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #d4edda;
+            border-radius: 4px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+        .change h3 {
+            margin: 0 0 5px 0;
+            color: #155724;
+        }
+        .checkout {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .checkout:hover {
+            background-color: #0056b3;
+        }
+        .revenue {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            border-radius: 4px;
+        }
+        .revenue h2 {
+            margin-bottom: 10px;
+        }
+        .sales-summary {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+        .sales-summary h3 {
+            margin: 0 0 8px 0;
+            font-size: 1em;
+            color: #495057;
+        }
+        .sales-summary ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #495057;
+        }
+        .total-change {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #155724;
+        }
+        .transaction {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+        .transaction h3 {
+            margin: 0 0 5px 0;
+            font-size: 1em;
+        }
+        .transaction ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .reset {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .reset:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kasir Jasuke</h1>
+        
+        <div class="menu">
+            <div class="item">
+                <p>Jasuke - Rp 10,000</p>
+                <button onclick="addToCart('Jasuke Rp 10,000', 10000)">Tambah</button>
+            </div>
+            <div class="item">
+                <p>Jasuke - Rp 15,000</p>
+                <button onclick="addToCart('Jasuke Rp 15,000', 15000)">Tambah</button>
+            </div>
+        </div>
+        
+        <div class="cart">
+            <h2>Keranjang Belanja</h2>
+            <div id="cart-items"></div>
+            <div class="total">Total: Rp <span id="total">0</span></div>
+            <div class="payment">
+                <label for="paid-amount">Jumlah Uang Dibayar (contoh: 100.000):</label>
+                <input type="text" id="paid-amount" placeholder="Masukkan jumlah uang">
+            </div>
+            <div class="change" id="change-display">
+                <h3>Kembalian: Rp <span id="change-amount">0</span></h3>
+                <p>Detail Pecahan: <span id="change-details">Tidak ada kembalian</span></p>
+            </div>
+            <button class="checkout" onclick="checkout()">Checkout</button>
+        </div>
+        
+        <div class="revenue">
+            <h2>Pendapatan Penjual: Rp <span id="revenue">0</span></h2>
+            <div class="sales-summary">
+                <h3>Ringkasan Penjualan Item (Total Terjual)</h3>
+                <ul id="sales-list">
+                    <li>Belum ada penjualan.</li>
+                </ul>
+            </div>
+            <div class="total-change">Total Kembalian Diberikan: Rp <span id="total-change">0</span></div>
+            <div id="transactions"></div>
+            <button class="reset" onclick="resetRevenue()">Reset Semua Pendapatan</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+        let revenue = 0;
+        let transactions = [];
+        let itemSales = {}; // Tracking jumlah item terjual
+        let totalChangeGiven = 0; // Total kembalian keseluruhan
+
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveData() {
+            localStorage.setItem('revenue', revenue);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('itemSales', JSON.stringify(itemSales));
+            localStorage.setItem('totalChangeGiven', totalChangeGiven);
+        }
+
+        // Fungsi untuk memuat data dari localStorage
+        function loadData() {
+            const savedRevenue = localStorage.getItem('revenue');
+            if (savedRevenue) {
+                revenue = parseInt(savedRevenue);
+                document.getElementById('revenue').textContent = revenue.toLocaleString();
+            }
+            const savedTransactions = localStorage.getItem('transactions');
+            if (savedTransactions) {
+                transactions = JSON.parse(savedTransactions);
+                updateTransactions();
+            }
+            const savedItemSales = localStorage.getItem('itemSales');
+            if (savedItemSales) {
+                itemSales = JSON.parse(savedItemSales);
+                updateSalesSummary();
+            }
+            const savedTotalChange = localStorage.getItem('totalChangeGiven');
+            if (savedTotalChange) {
+                totalChangeGiven = parseInt(savedTotalChange);
+                document.getElementById('total-change').textContent = totalChangeGiven.toLocaleString();
+            }
+        }
+
+        // Muat data saat halaman dimuat
+        loadData();
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            cart.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>Rp ${item.price.toLocaleString()}</span>
+                    <button onclick="removeFromCart(${index})">Hapus</button>
+                `;
+                cartItems.appendChild(div);
+            });
+            document.getElementById('total').textContent = total.toLocaleString();
+            // Reset input dan kembalian saat keranjang berubah
+            document.getElementById('paid-amount').value = '';
+            document.getElementById('change-display').style.display = 'none';
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Fungsi untuk menghitung kembalian dan daftar pecahan
+        function calculateChange(changeAmount) {
+            const denominations = [100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100];
+            let remaining = changeAmount;
+            let changeList = [];
+
+            denominations.forEach(denom => {
+                if (remaining >= denom) {
+                    const count = Math.floor(remaining / denom);
+                    changeList.push(`${count} x Rp ${denom.toLocaleString()}`);
+                    remaining %= denom;
+                }
+            });
+
+            return changeList.length > 0 ? changeList.join(', ') : 'Tidak ada kembalian';
+        }
+
+        // Fungsi untuk update tampilan kembalian
+        function updateChangeDisplay(change, details) {
+            document.getElementById('change-amount').textContent = change.toLocaleString();
+            document.getElementById('change-details').textContent = details;
+            document.getElementById('change-display').style.display = 'block';
+        }
+
+        function checkout() {
+            if (cart.length > 0) {
+                const paidAmount = document.getElementById('paid-amount').value.trim();
+                if (!paidAmount) {
+                    alert('Masukkan jumlah uang yang diberikan pembeli!');
+                    return;
+                }
+                // Hapus titik dari input sebelum parsing
+                const paid = parseInt(paidAmount.replace(/\./g, ''));
+
+                if (isNaN(paid) || paid < 0) {
+                    alert('Jumlah uang tidak valid!');
+                    return;
+                }
+
+                const change = paid - total;
+
+                if (change < 0) {
+                    alert(`Uang kurang! Kurang Rp ${Math.abs(change).toLocaleString()}.`);
+                    document.getElementById('change-display').style.display = 'none';
+                    return;
+                }
+
+                // Tampilkan kembalian
+                const changeDetails = calculateChange(change);
+                updateChangeDisplay(change, changeDetails);
+
+                // Update item sales
+                cart.forEach(item => {
+                    if (!itemSales[item.name]) {
+                        itemSales[item.name] = { count: 0, total: 0 };
+                    }
+                    itemSales[item.name].count += 1;
+                    itemSales[item.name].total += item.price;
+                });
+                updateSalesSummary();
+
+                // Update total kembalian
+                totalChangeGiven += change;
+                document.getElementById('total-change').textContent = totalChangeGiven.toLocaleString();
+
+                // Jika uang cukup, lanjutkan checkout
+                revenue += total;
+                document.getElementById('revenue').textContent = revenue.toLocaleString();
+                
+                // Catat transaksi
+                transactions.push({
+                    items: [...cart],
+                    total: total,
+                    paid: paid,
+                    change: change
+                });
+                updateTransactions();
+                
+                // Simpan data setelah checkout
+                saveData();
+                
+                cart = [];
+                total = 0;
+                updateCart();
+
+                alert('Checkout berhasil! Pendapatan ditambahkan.');
+            } else {
+                alert('Keranjang kosong!');
+            }
+        }
+
+        function updateSalesSummary() {
+            const salesList = document.getElementById('sales-list');
+            salesList.innerHTML = '';
+            const items = Object.keys(itemSales);
+            if (items.length === 0) {
+                salesList.innerHTML = '<li>Belum ada penjualan.</li>';
+                return;
+            }
+            items.forEach(name => {
+                const item = itemSales[name];
+                const li = document.createElement('li');
+                li.textContent = `${name}: ${item.count} pcs - Total Rp ${item.total.toLocaleString()}`;
+                salesList.appendChild(li);
+            });
+        }
+
+        function updateTransactions() {
+            const transactionsDiv = document.getElementById('transactions');
+            transactionsDiv.innerHTML = '';
+            transactions.forEach((trans, index) => {
+                const div = document.createElement('div');
+                div.className = 'transaction';
+                div.innerHTML = `
+                    <h3>Transaksi ${index + 1} - Total: Rp ${trans.total.toLocaleString()} - Dibayar: Rp ${trans.paid.toLocaleString()} - Kembalian: Rp ${trans.change.toLocaleString()}</h3>
+                    <ul>
+                        ${trans.items.map(item => `<li>${item.name} - Rp ${item.price.toLocaleString()}</li>`).join('')}
+                    </ul>
+                `;
+                transactionsDiv.appendChild(div);
+            });
+        }
+
+        function resetRevenue() {
+            const password = prompt('Masukkan password untuk reset pendapatan:');
+            if (password === 'zaki masagu') {
+                revenue = 0;
+                transactions = [];
+                itemSales = {};
+                totalChangeGiven = 0;
+                document.getElementById('revenue').textContent = '0';
+                document.getElementById('total-change').textContent = '0';
+                updateTransactions();
+                updateSalesSummary();
+                // Simpan data setelah reset
+                saveData();
+                alert('Pendapatan dan riwayat transaksi telah direset.');
+            } else {
+                alert('Password salah! Reset dibatalkan.');
+            }
+        }
+    </script>
+</body>
+</html>
